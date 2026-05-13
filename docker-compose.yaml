@@ -1,0 +1,19 @@
+services:
+
+  fs-gdocx-sync-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "9095:9095"
+    env_file:
+      - .env
+    environment:
+      PYTHON_DOTENV_DISABLED: true
+    restart: unless-stopped
+    networks:
+      - nginx-le-network
+
+networks:
+  nginx-le-network:
+    external: true
